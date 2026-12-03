@@ -4,6 +4,10 @@ GenePulse ingests every monthly release of [ClinVar](https://www.ncbi.nlm.nih.go
 (the public archive of "is this genetic variant disease-causing?" verdicts),
 keeps every version, and detects exactly what changed release to release.
 
+This file covers what the project does and how to run it. For the design
+rationale — why it's built this way, what it costs, and where it stops
+scaling — see [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
 ## Why this exists
 
 ClinVar verdicts change as evidence accumulates — a variant labeled
@@ -26,6 +30,7 @@ which variants moved between categories.
 | Real AWS run | ✅ Done | Both real releases loaded into S3 + Glue; Athena reproduced the DuckDB numbers exactly |
 | Dashboard | ✅ Built, tested | Streamlit app over the query layer |
 | Automation | 🔲 Not started | Scheduled monthly run (Lambda-equivalent) |
+| System design write-up | ✅ Done | See [`ARCHITECTURE.md`](ARCHITECTURE.md) |
 
 "Built, tested" means: real code, a real test suite, passing locally. Every
 AWS-calling function is also mocked in the test suite itself — the tests
