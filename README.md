@@ -23,13 +23,15 @@ which variants moved between categories.
 | Load | ✅ Built, tested | Idempotently publishes a cleaned release into an S3 + Athena data lake |
 | Query / change-detection | ✅ Built, tested | SQL that flags variants added, removed, or reclassified between releases |
 | Validation against real data | ✅ Done | `significance_changes.sql` run against the real July→August 2026 releases, matched the known numbers exactly |
-| Real AWS run | 🔲 Not started | Needs an AWS account with S3 + Glue set up (not done automatically) |
+| Real AWS run | ✅ Done | Both real releases loaded into S3 + Glue; Athena reproduced the DuckDB numbers exactly |
 | Dashboard | ✅ Built, tested | Streamlit app over the query layer |
 | Automation | 🔲 Not started | Scheduled monthly run (Lambda-equivalent) |
 
-"Built, tested" means: real code, a real test suite, passing locally,
-**never yet run against real AWS**. Every AWS-calling function is mocked in
-tests on purpose — nothing in this repo has touched a real cloud account.
+"Built, tested" means: real code, a real test suite, passing locally. Every
+AWS-calling function is also mocked in the test suite itself — the tests
+never touch a real cloud account — but `load.py` and the Athena engine have
+now additionally been run for real, against a real S3 bucket and Glue/Athena
+database, not just tested offline.
 
 ## Architecture
 
@@ -188,3 +190,10 @@ landed within rounding on `added`. An earlier draft of this project quoted
 free-text label (including cosmetic ones, like added review-status wording);
 3,171 is the count of variants whose actual 6-category classification
 changed, which is the meaningful figure for tracking real reclassifications.
+
+**These same three numbers (29,131 added / 299 removed / 3,171 reclassified)
+were then reproduced exactly against real AWS** — both releases loaded into a
+real S3 bucket and Glue table via `load.py`, then `significance_changes.sql`
+run with `--engine athena` against that real data lake returned an identical
+result to the DuckDB run above. DuckDB and Athena agree on real data, not
+just the synthetic test fixture.
