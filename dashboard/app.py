@@ -83,13 +83,17 @@ def _reclassification_chart(matrix) -> go.Figure:
             marker_color=_SEQUENTIAL_BLUE,
             text=ranked["count"].map("{:,}".format),
             textposition="outside",
+            textfont_color="#0b0b0b",
             hovertemplate="%{y}: %{x:,}<extra></extra>",
         )
     )
     fig.update_layout(
         showlegend=False,
         xaxis={"title": "Variants", "gridcolor": "#e1e0d9"},
-        yaxis={"title": None},
+        # The transition names act as direct per-bar labels here, not a
+        # generic axis scale, so they get the same primary-ink color as the
+        # count labels rather than the usual muted tick-label gray.
+        yaxis={"title": None, "tickfont": {"color": "#0b0b0b"}},
         height=max(220, 32 * len(ranked)),
         margin={"l": 0, "r": 40, "t": 10, "b": 10},
         plot_bgcolor="#fcfcfb",
