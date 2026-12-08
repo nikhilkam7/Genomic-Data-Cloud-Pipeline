@@ -10,6 +10,17 @@ Run with:
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# Streamlit runs this file directly, which puts dashboard/ itself (not the
+# project root above it) on sys.path - so "dashboard" and "genepulse" aren't
+# importable as packages unless the root is added explicitly, regardless of
+# the current working directory `streamlit run` was invoked from.
+_PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
 import plotly.graph_objects as go
 import streamlit as st
 
